@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F6F8FA;
+  --surface: #FFFFFF;
+  --surface-subtle: #EEF2F6;
+  --border-hairline: #DDE3EA;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #526071;
+  --accent-primary: #0B6E99;
+  --accent-primary-hover: #09587B;
+  --accent-primary-soft: #E6F2F8;
+  --accent-voiced: #C84B31;
+  --accent-voiced-soft: #FCECE8;
+  --accent-nasal: #B47B00;
+  --accent-nasal-soft: #FBF4E1;
+  --accent-tense: #0F766E;
+  --accent-tense-soft: #E6F4F2;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "DM Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--accent-primary);
+  }
+}
+
+.font-ipa {
+  font-family: "Charis SIL", "Doulos SIL", "Gentium Plus", "Lucida Sans Unicode", "Segoe UI", "DejaVu Sans", Georgia, serif;
+  font-variant-ligatures: none;
+}
+
+.font-data {
+  font-family: "IBM Plex Mono", "Noto Sans SC", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.surface-subtle {
+  background-color: var(--surface-subtle);
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-primary-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@keyframes airflowMove {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes vocalPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scaleY(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scaleY(1.18);
+  }
+}
+
+.animate-airflow {
+  animation: airflowMove 0.75s linear infinite;
+}
+
+.animate-airflow-nasal {
+  animation: airflowMove 0.9s linear infinite;
+}
+
+.animate-vocal-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vocalPulse 0.24s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-airflow,
+  .animate-airflow-nasal,
+  .animate-vocal-wave {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Range slider precision styling */
+input[type="range"].atlas-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: var(--surface-subtle);
+  border-radius: 9999px;
+  border: 1px solid var(--border-hairline);
+}
+
+input[type="range"].atlas-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.22);
+}
+
+input[type="range"].atlas-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.22);
+}
